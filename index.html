@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vaishnav C — Portfolio | Engineer & Web Developer</title>
+
+  <meta name="description"
+    content="Official 3D Portfolio of Vaishnav C — Electronics & Communication Engineer, Freelance Web Developer, and IoT Specialist. Crafting next-generation digital experiences.">
+  <meta name="keywords"
+    content="Vaishnav C, Web Developer, ECE Engineer, 3D Portfolio, Liquid Glass UI, Three.js, Embedded Systems, IoT, Jyothi Engineering College">
+  <meta name="author" content="Vaishnav C">
+
+  <!-- Favicon -->
+  <link rel="icon" href="assets/img/12314043%20%20JEC23EC043%20%20VAISHNAV%20C.JPG" type="image/jpeg">
+  <link rel="apple-touch-icon" href="assets/img/12314043%20%20JEC23EC043%20%20VAISHNAV%20C.JPG">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+
+  <!-- Boxicons & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Three.js & GSAP CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+</head>
+
+<body>
+
+  <!-- Background WebGL Canvas -->
+  <canvas id="webgl-canvas"></canvas>
+
+  <!-- SVG Real Glass Refraction & Dispersion Filter -->
+  <svg style="position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none;" aria-hidden="true">
+    <defs>
+      <filter id="real-glass-refraction" x="-20%" y="-20%" width="140%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="10" xChannelSelector="R" yChannelSelector="G"
+          result="displaced" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Cinematic Loading Screen -->
+  <div id="loader">
+    <div class="loader-content">
+      <div class="loader-logo">VAISHNAV C</div>
+      <div class="loader-status">INITIALIZING DIGITAL ENVIRONMENT... <span class="loader-percent">0%</span></div>
+      <div class="loader-bar-wrap">
+        <div class="loader-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Liquid Glass Header / Navigation -->
+  <header id="header">
+    <div class="logo-container">
+      <a href="#hero" class="logo-text">VAISHNAV<span style="color: var(--accent-cyan);">.C</span></a>
+    </div>
+
+    <ul class="nav-menu">
+      <div class="fluid-glass-pill"></div>
+      <li><a href="#hero" class="nav-link active">Home</a></li>
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#services" class="nav-link">Services</a></li>
+      <li><a href="#projects" class="nav-link">Projects</a></li>
+      <li><a href="#skills" class="nav-link">Skills</a></li>
+      <li><a href="#experience" class="nav-link">Experience</a></li>
+      <li><a href="#education" class="nav-link">Education</a></li>
+      <li><a href="#certifications" class="nav-link">Certifications</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+
+
+    <i class="bx bx-menu mobile-toggle"></i>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+
+    <!-- HERO SECTION -->
+    <section id="hero">
+      <div class="hero-content">
+        <div class="hero-greeting">
+          <i class="bx bx-terminal"></i> HELLO WORLD, I AM
+        </div>
+        <h1 class="hero-name stroke-text-wrapper" id="hero-stroke-text" data-text="VAISHNAV C">VAISHNAV C</h1>
+        <h2 class="hero-headline">
+          <span class="typed-text"></span>
+        </h2>
+        <p class="hero-description">
+          Final-year Electronics & Communication Engineering student at Jyothi Engineering College & Freelance Web
+          Developer building intelligent systems, interactive 3D web experiences, and IoT hardware solutions.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#projects" class="btn-glass btn-glass-primary">
+            View My Work <i class="bx bx-right-arrow-alt"></i>
+          </a>
+          <a href="#contact" class="btn-glass">
+            Let's Work Together <i class="bx bx-envelope"></i>
+          </a>
+          <a href="assets/Vaishnav Resume.pdf" target="_blank" class="btn-glass">
+            Download Resume <i class="bx bx-download"></i>
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-number">4th<span> Yr</span></div>
+            <div class="stat-label">ECE Engineering</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">10+<span> Proj</span></div>
+            <div class="stat-label">Web & Hardware</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">3<span> Interns</span></div>
+            <div class="stat-label">BHEL, Railway, CEDICOM</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="glass-card hero-glass-card">
+          <div class="hero-avatar-wrap">
+            <canvas id="hero-dot-canvas" class="hero-dot-canvas"></canvas>
+          </div>
+          <h3 class="hero-card-name">Vaishnav C</h3>
+          <p class="hero-card-role">Engineer × Developer × Builder</p>
+          <div class="hero-socials">
+            <a href="https://github.com/VAISHNAVGIT" target="_blank" class="social-icon" title="GitHub"><i
+                class="bx bxl-github"></i></a>
+            <a href="https://linkedin.com/in/vaishnavc2005/" target="_blank" class="social-icon" title="LinkedIn"><i
+                class="bx bxl-linkedin"></i></a>
+            <a href="https://instagram.com/_va.ish.nav_/" target="_blank" class="social-icon" title="Instagram"><i
+                class="bx bxl-instagram"></i></a>
+            <a href="https://facebook.com/vaishnav.c.10" target="_blank" class="social-icon" title="Facebook"><i
+                class="bx bxl-facebook"></i></a>
+            <a href="https://buymeacoffee.com/v9010546q" target="_blank" class="social-icon" title="Buy Me a Coffee"><i
+                class="bx bxl-coffee"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about">
+      <div class="section-header">
+        <span class="section-tag">// BIOGRAPHY & IDENTITY</span>
+        <h2 class="section-title">ABOUT <span class="title-gradient">ME</span></h2>
+        <p class="section-subtitle">Electronics Engineering Student, Creative Developer, and Technology-Driven Solution
+          Builder.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="glass-card about-bio-card">
+          <div class="about-bio-text">
+            <p>
+              I am a final-year <span class="about-bio-highlight">Electronics and Communication Engineering</span>
+              student at <span class="about-bio-highlight">Jyothi Engineering College</span> (APJ Abdul Kalam
+              Technological University).
+            </p>
+            <p>
+              My passion spans the intersection of core hardware engineering, embedded systems, IoT architectures, and
+              modern high-performance web development. I thrive on translating complex technical concepts into
+              intuitive, fluid digital interfaces and reliable hardware prototypes.
+            </p>
+          </div>
+
+          <div class="biodata-grid">
+            <div class="biodata-item">
+              <span class="biodata-label">Degree</span>
+              <span class="biodata-val">B.Tech ECE (2027)</span>
+            </div>
+            <div class="biodata-item">
+              <span class="biodata-label">Location</span>
+              <span class="biodata-val">Perinthalmanna, Kerala</span>
+            </div>
+            <div class="biodata-item">
+              <span class="biodata-label">Email</span>
+              <span class="biodata-val">vaishnav679322@gmail.com</span>
+            </div>
+            <div class="biodata-item">
+              <span class="biodata-label">Phone</span>
+              <span class="biodata-val">+91 6282939647</span>
+            </div>
+            <div class="biodata-item">
+              <span class="biodata-label">Age / DOB</span>
+              <span class="biodata-val">21 / 19th March 2005</span>
+            </div>
+            <div class="biodata-item">
+              <span class="biodata-label">Languages</span>
+              <span class="biodata-val">English, Malayalam, Hindi</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card about-origin-card">
+          <div class="browser-header">
+            <div class="browser-dots">
+              <div class="browser-dot dot-red"></div>
+              <div class="browser-dot dot-yellow"></div>
+              <div class="browser-dot dot-green"></div>
+            </div>
+            <div class="browser-url">origin://vaishnav.c/story</div>
+          </div>
+          <div class="about-origin-body">
+
+            <div class="about-origin-content">
+              <div class="origin-title">
+                <i class="bx bx-code-alt"></i> The Origin Story & My Passion for Technology
+              </div>
+
+              <div class="about-origin-text">
+                <p>
+                  My passion for technology began in childhood through gaming,
+                  video editing, and experimenting with software development.
+                  What started as curiosity gradually evolved into a passion for building.
+                </p>
+
+                <p>
+                  <strong>IEEE's R-STEP program</strong> during my higher secondary
+                  education strengthened my foundation in electronics and shaped
+                  my interest in engineering.
+                </p>
+
+                <p>
+                  Since then, I've explored Embedded Systems, IoT, Web and Flutter
+                  Development, Python, and MATLAB, gaining practical exposure through
+                  internships at <strong>BHEL, Indian Railways, and CEDICOM</strong>.
+                </p>
+
+                <p>
+                  Beyond academics, I'm a technology hobbyist, freelance developer,
+                  and mentor. I've also conducted <strong>3+ live workshops</strong>
+                  on GitHub and Web Development for students.
+                </p>
+              </div>
+            </div>
+
+
+            <div class="about-origin-media">
+              <img src="assets/img/20250319_105653.jpg" alt="Vaishnav C Engineering Journey" class="about-origin-img">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FREELANCE WEB DEVELOPER SECTION -->
+    <section id="services">
+      <div class="section-header">
+        <span class="section-tag">// FREELANCE WEB DEVELOPER</span>
+        <h2 class="section-title">ENGINEERING <span class="title-gradient">DIGITAL EXPERIENCES</span></h2>
+        <p class="section-subtitle">Modern websites, interactive 3D experiences, and custom digital solutions tailored
+          to client needs.</p>
+      </div>
+
+      <div class="freelance-wrapper">
+        <div class="browser-mockup">
+          <div class="browser-header">
+            <div class="browser-dots">
+              <div class="browser-dot dot-red"></div>
+              <div class="browser-dot dot-yellow"></div>
+              <div class="browser-dot dot-green"></div>
+            </div>
+            <div class="browser-url">https://vaishnavgit.github.io/personal-website/</div>
+          </div>
+          <div class="browser-body">
+            <div class="browser-preview-content">
+              <h3 class="browser-preview-title">Next-Gen Web Experiences</h3>
+              <p class="browser-preview-desc">Liquid glass surfaces, 3D WebGL environments, micro-animations, and fast
+                responsive engineering.</p>
+              <a href="#contact" class="btn-glass btn-glass-primary" style="margin-top: 1.25rem;">
+                Let's Build Something <i class="bx bx-planet"></i>
+              </a>
+            </div>
+            <div class="browser-preview-media">
+              <img src="assets/img/20241220_094435.jpg" alt="Vaishnav Web Portfolio" class="browser-preview-img">
+            </div>
+          </div>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="service-icon"><i class="bx bx-globe"></i></div>
+            <h3 class="service-title">Website Development</h3>
+            <p class="service-desc">Modern responsive websites for individuals, startups, and businesses engineered for
+              performance.</p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon"><i class="bx bx-cube-alt"></i></div>
+            <h3 class="service-title">Interactive Experiences</h3>
+            <p class="service-desc">Immersive web applications with advanced 3D WebGL scenes, smooth scroll triggers,
+              and fluid UI animation.</p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon"><i class="bx bx-id-card"></i></div>
+            <h3 class="service-title">Portfolio Websites</h3>
+            <p class="service-desc">State-of-the-art personal portfolios for students, developers, creators, and
+              professionals.</p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon"><i class="bx bx-code-block"></i></div>
+            <h3 class="service-title">Custom Web Solutions</h3>
+            <p class="service-desc">Technology-focused custom web interfaces, IoT telemetry dashboards, and cloud
+              integrations.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects">
+      <div class="section-header">
+        <span class="section-tag">// PORTFOLIO SHOWCASE</span>
+        <h2 class="section-title">SELECTED <span class="title-gradient">PROJECTS</span></h2>
+        <p class="section-subtitle">Spanning major ECE engineering breakthroughs, IoT hardware systems, mobile
+          applications, and web platforms.</p>
+      </div>
+
+      <div class="portfolio-filter">
+        <button class="filter-btn active" data-filter="all">All Projects</button>
+        <button class="filter-btn" data-filter="major">Major Engineering</button>
+        <button class="filter-btn" data-filter="iot">IoT & Hardware</button>
+        <button class="filter-btn" data-filter="web">Web Development</button>
+        <button class="filter-btn" data-filter="app">Mobile Apps</button>
+      </div>
+
+      <div class="projects-swap-layout">
+        <div class="project-spotlight-panel">
+          <!-- Active front-card project details rendered by main.js -->
+        </div>
+
+        <div class="card-swap-stage" aria-label="Interactive 3D project card stack">
+          <div class="card-swap-ambient-glow" aria-hidden="true"></div>
+          <div class="card-swap-container">
+            <!-- React Bits CardSwap 3D deck rendered & animated by main.js -->
+          </div>
+          <p class="card-swap-hint"><i class="bx bx-move"></i> Drag or fling front card • Click card behind to bring
+            forward</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills">
+      <div class="section-header">
+        <span class="section-tag">// TECHNICAL CAPABILITIES</span>
+        <h2 class="section-title">SKILLS & <span class="title-gradient">TOOLS</span></h2>
+        <p class="section-subtitle">Core competencies across software, web technologies, engineering suites, and
+          hardware platforms presented in interactive infinite logo loops.</p>
+      </div>
+
+      <div class="skills-logo-loop-wrapper">
+        <!-- LOOP 1: PROGRAMMING & WEB TECHNOLOGIES (Moves Left) -->
+        <div class="logo-loop-row-header">
+          <span class="loop-badge"><i class="bx bx-code-alt"></i> SOFTWARE & WEB STACK</span>
+        </div>
+        <div class="logo-loop-row">
+          <div class="logo-loop-fade fade-left"></div>
+          <div class="logo-loop-fade fade-right"></div>
+          <div class="logo-loop-track track-left">
+            <!-- Set 1 -->
+            <div class="logo-loop-card">
+              <div class="logo-icon"><i class="bx bxl-c-plus-plus"></i></div>
+              <div class="logo-info">
+                <span class="logo-name">C / C++</span>
+                <span class="logo-pct">85% Level</span>
+              </div>
+            </div>
+            <div class="logo-loop-card">
+              <div class="logo-icon"><i class="bx bx-chip"></i></div>
+              <div class="logo-info">
+                <span class="logo-name">Embedded C</span>
+                <span class="logo-pct">80% Level</span>
+              </div>
+            </div>
+            <div class="logo-loop-card">
+              <div class="logo-icon"><i class="bx bxl-python"></i></div>
+              <div class="logo-info">
+                <span class="logo-name">Python</span>
+                <span class="logo-pct">75% Level</span>
+              </div>
+            </div>
+            <div class="logo-loop-card">
+              <div class="logo-icon"><i class="bx bxl-html5"></i></div>
+              <div class="logo-info">
+                <span class="logo-name">HTML5 & CSS3</span>
+                <span class="logo-pct">90% Level</span>
+              </div>
+            </div>
+            <div class="logo-loop-card">
+              <div class="logo-icon"><i class="bx bxl-javascript"></i></div>
+              <div class="logo-info">
+                <span class="logo-name">JavaScript (ES6+)</span>
+                <span class="logo-pct">70% Level</span>
+              </div>
+            </div>
+            <div class="logo-loop-card">
+              <div class="logo-icon"><i class="bx bx-cube-alt"></i></div>
+              <div class="logo-info">
+                <span class="logo-name">Three.js / WebGL</span>
+                <span class="logo-pct">70% Level</span>
+              </div>
+            </div>
+            <div class="logo-loop-card">
+              <div class="logo-icon"><i class="bx bxl-react"></i></div>
+              <div class="logo-info">
+                <span class="logo-name">React.js</span>
+                <span class="logo-pct">75% Level</span>
+              </div>
+            </div>
+            <div class="logo-loop-card">
+              <div class="logo-icon"><i class="bx bxl-flutter"></i></div>
+              <div class="logo-info">
+                <span class="logo-name">Flutter & Dart</span>
+                <span class="logo-pct">75% Level</span>
+              </div>
+            </div>
+            <div class="logo-loop-card">
+              <div class="logo-icon"><i class="bx bx-devices"></i></div>
+              <div class="logo-info">
+                <span class="logo-name">Responsive Design</span>
+                <span class="logo-pct">88% Level</span>
+              </div>
+            </div>
+            <div class="logo-loop-card">
+              <div class="logo-icon"><i class="bx bxl-nodejs"></i></div>
+              <div class="logo-info">
+                <span class="logo-name">Node.js</span>
+                <span class="logo-pct">65% Level</span>
+              </div>
+            </div>
+
+            <!-- Set 1 Duplicate for Seamless Loop -->
+            <div class="logo-loop-card">
+              <div class="logo-icon"><i class="bx bxl-c-plus-plus"></i></div>
+              <div class="logo-info">
+                <span class="logo-name">C / C++</span>
+                <span class="logo-pct">85% Level</span>
+              </div>
+            </div>
+            <div class="logo-loop-card">
+              <div class="logo-icon"><i class="bx bx-chip"></i></div>
+              <div class="logo-info">
+                <span class="logo-name">Embedded C</span>
+                <span class="logo-pct">80% Level</span>
+              </div>
+            </div>
+            <div class="logo-loop-card">
+              <div class="logo-icon"><i class="bx bxl-python"></i></div>
+              <div class="logo-info">
+                <span class="logo-name">Python</span>
+                <span class="logo-pct">75% Level</span>
+              </div>
+            </div>
+            <div class="logo-loop-card">
+              <div class="logo-icon"><i class="bx bxl-html5"></i></div>
+              <div class="logo-info">
+                <span class="logo-name">HTML5 & CSS3</span>
+                <span class="logo-pct">90% Level</span>
+              </div>
+            </div>
+            <div class="logo-loop-card">
+              <div class="logo-icon"><i class="bx bxl-javascript"></i></div>
+              <div class="logo-info">
+                <span class="logo-name">JavaScript (ES6+)</span>
+                <span class="logo-pct">70% Level</span>
+              </div>
+            </div>
+            <div class="logo-loop-card">
+              <div class="logo-icon"><i class="bx bx-cube-alt"></i></div>
+              <div class="logo-info">
+                <span class="logo-name">Three.js / WebGL</span>
+                <span class="logo-pct">70% Level</span>
+              </div>
+            </div>
+            <div class="logo-loop-card">
+              <div class="logo-icon"><i class="bx bxl-react"></i></div>
+              <div class="logo-info">
+                <span class="logo-name">React.js</span>
+                <span class="logo-pct">75% Level</span>
+              </div>
+            </div>
+            <div class="logo-loop-card">
+              <div class="logo-icon"><i class="bx bxl-flutter"></i></div>
+              <div class="logo-info">
+                <span class="logo-name">Flutter & Dart</span>
+                <span class="logo-pct">75% Level</span>
+              </div>
+            </div>
+            <div class="logo-loop-card">
+              <div class="logo-icon"><i class="bx bx-devices"></i></div>
+              <div class="logo-info">
+                <span class="logo-name">Responsive Design</span>
+                <span class="logo-pct">88% Level</span>
+              </div>
+            </div>
+            <div class="logo-loop-card">
+              <div class="logo-icon"><i class="bx bxl-nodejs"></i></div>
+              <div class="logo-info">
+                <span class="logo-name">Node.js</span>
+                <span class="logo-pct">65% Level</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LOOP 2: HARDWARE, ENGINEERING & CREATIVE SUITES (Moves Right) -->
+        <div class="logo-loop-row-header" style="margin-top: 1.5rem;">
+          <span class="loop-badge loop-badge-alt"><i class="bx bx-microchip"></i> HARDWARE, SUITES & CREATIVE</span>
+        </div>
+        <div class="logo-loop-row">
+          <div class="logo-loop-fade fade-left"></div>
+          <div class="logo-loop-fade fade-right"></div>
+          <div class="logo-loop-track track-right">
+            <!-- Set 2 -->
+            <div class="logo-loop-card">
+              <div class="logo-icon"><i class="bx bx-microchip"></i></div>
+              <div class="logo-info">
+                <span class="logo-name">Arduino IDE</span>
+                <span class="logo-pct">95% Level</span>
+              </div>
+            </div>
+            <div class="logo-loop-card">
+              <div class="logo-icon"><i class="bx bx-wifi"></i></div>
+              <div class="logo-info">
+                <span class="logo-name">ESP32 & WiFi CSI</span>
+                <span class="logo-pct">75% Level</span>
+              </div>
+            </div>
+            <div class="logo-loop-card">
+              <div class="logo-icon"><i class="bx bx-chip"></i></div>
+              <div class="logo-info">
+                <span class="logo-name">ESP-IDF</span>
+                <span class="logo-pct">50% Level</span>
+              </div>
+            </div>
+            <div class="logo-loop-card">
+              <div class="logo-icon"><i class="bx bx-line-chart"></i></div>
+              <div class="logo-info">
+                <span class="logo-name">MATLAB & DSP</span>
+                <span class="logo-pct">75% Level</span>
+              </div>
+            </div>
+            <div class="logo-loop-card">
+              <div class="logo-icon"><i class="bx bx-pulse"></i></div>
+              <div class="logo-info">
+                <span class="logo-name">LTspice Simulation</span>
+                <span class="logo-pct">50% Level</span>
+              </div>
+            </div>
+            <div class="logo-loop-card">
+              <div class="logo-icon"><i class="bx bx-layer"></i></div>
+              <div class="logo-info">
+                <span class="logo-name">Vivado & KiCad PCB</span>
+                <span class="logo-pct">60% Level</span>
+              </div>
+            </div>
+            <div class="logo-loop-card">
+              <div class="logo-icon"><i class="bx bx-movie-play"></i></div>
+              <div class="logo-info">
+                <span class="logo-name">After Effects</span>
+                <span class="logo-pct">95% Level</span>
+              </div>
+            </div>
+            <div class="logo-loop-card">
+              <div class="logo-icon"><i class="bx bxl-firebase"></i></div>
+              <div class="logo-info">
+                <span class="logo-name">IoT Cloud & Firebase</span>
+                <span class="logo-pct">82% Level</span>
+              </div>
+            </div>
+            <div class="logo-loop-card">
+              <div class="logo-icon"><i class="bx bxl-github"></i></div>
+              <div class="logo-info">
+                <span class="logo-name">Git & GitHub</span>
+                <span class="logo-pct">80% Level</span>
+              </div>
+            </div>
+            <div class="logo-loop-card">
+              <div class="logo-icon"><i class="bx bx-terminal"></i></div>
+              <div class="logo-info">
+                <span class="logo-name">Linux & Terminal</span>
+                <span class="logo-pct">80% Level</span>
+              </div>
+            </div>
+            <div class="logo-loop-card">
+              <div class="logo-icon"><i class="bx bx-brain"></i></div>
+              <div class="logo-info">
+                <span class="logo-name">Edge ML & 1D-CNN</span>
+                <span class="logo-pct">40% Level</span>
+              </div>
+            </div>
+
+            <!-- Set 2 Duplicate for Seamless Loop -->
+            <div class="logo-loop-card">
+              <div class="logo-icon"><i class="bx bx-microchip"></i></div>
+              <div class="logo-info">
+                <span class="logo-name">Arduino IDE</span>
+                <span class="logo-pct">95% Level</span>
+              </div>
+            </div>
+            <div class="logo-loop-card">
+              <div class="logo-icon"><i class="bx bx-wifi"></i></div>
+              <div class="logo-info">
+                <span class="logo-name">ESP32 & WiFi CSI</span>
+                <span class="logo-pct">85% Level</span>
+              </div>
+            </div>
+            <div class="logo-loop-card">
+              <div class="logo-icon"><i class="bx bx-chip"></i></div>
+              <div class="logo-info">
+                <span class="logo-name">ESP-IDF</span>
+                <span class="logo-pct">50% Level</span>
+              </div>
+            </div>
+            <div class="logo-loop-card">
+              <div class="logo-icon"><i class="bx bx-line-chart"></i></div>
+              <div class="logo-info">
+                <span class="logo-name">MATLAB & DSP</span>
+                <span class="logo-pct">75% Level</span>
+              </div>
+            </div>
+            <div class="logo-loop-card">
+              <div class="logo-icon"><i class="bx bx-pulse"></i></div>
+              <div class="logo-info">
+                <span class="logo-name">LTspice Simulation</span>
+                <span class="logo-pct">50% Level</span>
+              </div>
+            </div>
+            <div class="logo-loop-card">
+              <div class="logo-icon"><i class="bx bx-layer"></i></div>
+              <div class="logo-info">
+                <span class="logo-name">Vivado & KiCad PCB</span>
+                <span class="logo-pct">60% Level</span>
+              </div>
+            </div>
+            <div class="logo-loop-card">
+              <div class="logo-icon"><i class="bx bx-movie-play"></i></div>
+              <div class="logo-info">
+                <span class="logo-name">After Effects</span>
+                <span class="logo-pct">95% Level</span>
+              </div>
+            </div>
+            <div class="logo-loop-card">
+              <div class="logo-icon"><i class="bx bxl-firebase"></i></div>
+              <div class="logo-info">
+                <span class="logo-name">IoT Cloud & Firebase</span>
+                <span class="logo-pct">82% Level</span>
+              </div>
+            </div>
+            <div class="logo-loop-card">
+              <div class="logo-icon"><i class="bx bxl-github"></i></div>
+              <div class="logo-info">
+                <span class="logo-name">Git & GitHub</span>
+                <span class="logo-pct">80% Level</span>
+              </div>
+            </div>
+            <div class="logo-loop-card">
+              <div class="logo-icon"><i class="bx bx-terminal"></i></div>
+              <div class="logo-info">
+                <span class="logo-name">Linux & Terminal</span>
+                <span class="logo-pct">80% Level</span>
+              </div>
+            </div>
+            <div class="logo-loop-card">
+              <div class="logo-icon"><i class="bx bx-brain"></i></div>
+              <div class="logo-info">
+                <span class="logo-name">Edge ML & 1D-CNN</span>
+                <span class="logo-pct">40% Level</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE SECTION -->
+    <section id="experience">
+      <div class="section-header">
+        <span class="section-tag">// INDUSTRIAL EXPOSURE</span>
+        <h2 class="section-title">WORK <span class="title-gradient">EXPERIENCE</span></h2>
+        <p class="section-subtitle">Hands-on internships across major public sector undertakings and electronics
+          manufacturing environments.</p>
+      </div>
+
+      <div class="timeline-path">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="glass-card timeline-card">
+            <div class="timeline-date">INTERNSHIP</div>
+            <h3 class="timeline-role">Intern Trainee</h3>
+            <div class="timeline-org">BHEL — Electronics Division</div>
+            <p class="timeline-desc">
+              Gained technical exposure in industrial electronics manufacturing, high-power electronics control units,
+              power semiconductor testing, quality assurance protocols, and heavy industrial automation systems.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="glass-card timeline-card">
+            <div class="timeline-date">23rd – 27th June 2025</div>
+            <h3 class="timeline-role">Signal & Telecommunication Intern</h3>
+            <div class="timeline-org">Southern Railway — Palakkad Division</div>
+            <p class="timeline-desc">
+              Analyzed railway signaling systems, fail-safe communication protocols, track circuiting, automatic block
+              signaling, optical fiber transmission links, and telecommunication switches.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="glass-card timeline-card">
+            <div class="timeline-date">1 WEEK DURATION</div>
+            <h3 class="timeline-role">Electronics Intern</h3>
+            <div class="timeline-org">CEDICOM Electronics, Shoranur</div>
+            <p class="timeline-desc">
+              Studied electronic component assembly workflows, PCB soldering standards, manual and automated circuit
+              testing, quality inspection, and production line processes.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION SECTION -->
+    <section id="education">
+      <div class="section-header">
+        <span class="section-tag">// ACADEMIC BACKGROUND</span>
+        <h2 class="section-title">EDUCATION <span class="title-gradient">JOURNEY</span></h2>
+        <p class="section-subtitle">Academic foundations from primary schooling to B.Tech Electronics Engineering.</p>
+      </div>
+
+      <div class="timeline-path">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="glass-card timeline-card">
+            <div class="timeline-date">2023 – 2027 (EXPECTED)</div>
+            <h3 class="timeline-role">B.Tech — Electronics & Communication Engineering</h3>
+            <div class="timeline-org">Jyothi Engineering College, Cheruthuruthy</div>
+            <p class="timeline-desc">
+              APJ Abdul Kalam Technological University (KTU). Specialized coursework in Digital Signal Processing,
+              Embedded Systems, VLSI Design, Microwave Engineering, Wireless Communications, and Machine Learning on
+              Microcontrollers.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="glass-card timeline-card">
+            <div class="timeline-date">2021 – 2023</div>
+            <h3 class="timeline-role">Class XII — HSE (Higher Secondary)</h3>
+            <div class="timeline-org">IHRD Technical Higher Secondary School, Angadipuram</div>
+            <p class="timeline-desc">
+              Scored 70%. Focus on Physics, Chemistry, Mathematics, and Electronics. Participated in R-STEP technical
+              workshops conducted by IEEE.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="glass-card timeline-card">
+            <div class="timeline-date">2021</div>
+            <h3 class="timeline-role">Class X — SSLC</h3>
+            <div class="timeline-org">Tharakan Higher Secondary School, Angadipuram</div>
+            <p class="timeline-desc">
+              Scored 95%. Active member of the Little Kites IT Club which sparked my passion for programming and
+              software building.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS SECTION -->
+    <section id="certifications">
+      <div class="section-header">
+        <span class="section-tag">// CREDENTIALS & WORKSHOPS</span>
+        <h2 class="section-title">CERTIFICATIONS</h2>
+        <p class="section-subtitle">Recognitions, technical seminars, and official certifications.</p>
+      </div>
+
+      <div class="certs-grid">
+        <div class="glass-card cert-card">
+          <div class="cert-icon"><i class="bx bx-award"></i></div>
+          <div>
+            <h3 class="cert-title">Introduction to Internet of Things (IoT)</h3>
+            <div class="cert-issuer">NPTEL — Elite Score: 77%</div>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">Comprehensive certification covering sensor
+              protocols, wireless networks, and IoT cloud integration.</p>
+          </div>
+        </div>
+
+        <div class="glass-card cert-card">
+          <div class="cert-icon"><i class="bx bx-code-alt"></i></div>
+          <div>
+            <h3 class="cert-title">The Arduino Platform and C Programming</h3>
+            <div class="cert-issuer">University of California, Irvine</div>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">Hardware abstraction, microcontroller peripherals,
+              C programming, and circuit interfacing.</p>
+          </div>
+        </div>
+
+        <div class="glass-card cert-card">
+          <div class="cert-icon"><i class="bx bx-chip"></i></div>
+          <div>
+            <h3 class="cert-title">Low-Power VLSI Design Techniques</h3>
+            <div class="cert-issuer">Technical Seminar — Energy-Efficient IoT Devices</div>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">In-depth technical seminar on power-gating, dynamic
+              voltage scaling, and sub-threshold circuit design.</p>
+          </div>
+        </div>
+
+        <div class="glass-card cert-card">
+          <div class="cert-icon"><i class="bx bx-microchip"></i></div>
+          <div>
+            <h3 class="cert-title">GAA Nanosheet Transistors</h3>
+            <div class="cert-issuer">Technical Seminar — Next-Gen IC Integration</div>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">Exploration of Gate-All-Around (GAA) nanosheet
+              architecture replacing FinFETs in sub-2nm nodes.</p>
+          </div>
+        </div>
+
+        <div class="glass-card cert-card">
+          <div class="cert-icon"><i class="bx bx-certification"></i></div>
+          <div>
+            <h3 class="cert-title">VEGA Processor Workshop Volunteer</h3>
+            <div class="cert-issuer">Certificate of Appreciation — 13 January 2026</div>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">Served as student volunteer for the national
+              workshop on C-DAC's VEGA RISC-V processors.</p>
+          </div>
+        </div>
+
+        <div class="glass-card cert-card">
+          <div class="cert-icon"><i class="bx bx-certification"></i></div>
+          <div>
+            <h3 class="cert-title">INTRODUCTION TO INDUSTRY 4.0 AND INDUSTRIAL INTERNET OF THINGS</h3>
+            <div class="cert-issuer">NPTEL — Elite Score: 64%</div>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">12-week certification covering Industry 4.0
+              concepts, Industrial Internet
+              of Things (IIoT), and their applications in modern industrial systems.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+      <div class="section-header">
+        <span class="section-tag">// GET IN TOUCH</span>
+        <h2 class="section-title">LET'S BUILD <span class="title-gradient">SOMETHING</span></h2>
+        <p class="section-subtitle">Have a project, freelance idea, or website in mind? Let me help turn your vision
+          into reality.</p>
+      </div>
+
+      <div class="contact-wrapper">
+        <div class="contact-lanyard-column">
+          <div class="contact-lanyard-stage">
+            <div id="contact-lanyard" class="lanyard" aria-label="Interactive 3D ID Badge for Vaishnav C"></div>
+            <div class="lanyard-hud">
+
+              <button type="button" id="lanyard-flip-btn" class="lanyard-flip-btn" title="Flip ID Badge">
+                <i class="bx bx-refresh"></i> Flip
+              </button>
+            </div>
+          </div>
+
+          <div class="contact-quick-links">
+            <a href="mailto:vaishnav679322@gmail.com" class="social-icon" data-tooltip="vaishnav679322@gmail.com"
+              aria-label="Direct Email: vaishnav679322@gmail.com"><i class="bx bx-envelope"></i></a>
+            <a href="https://wa.me/916282939647?text=Hai, Vaishnav" target="_blank" class="social-icon"
+              data-tooltip="+91 6282939647" aria-label="Phone / WhatsApp: +91 6282939647"><i
+                class="bx bxl-whatsapp"></i></a>
+            <a href="https://www.google.com/maps/search/?api=1&query=Perinthalmanna+Malappuram+Kerala+679322"
+              target="_blank" class="social-icon" data-tooltip="Perinthalmanna, Kerala - 679322"
+              aria-label="Location: Perinthalmanna, Malappuram, Kerala - 679322"><i class="bx bx-map-pin"></i></a>
+            <a href="https://github.com/VAISHNAVGIT" target="_blank" class="social-icon" data-tooltip="GitHub"
+              aria-label="GitHub"><i class="bx bxl-github"></i></a>
+            <a href="https://linkedin.com/in/vaishnavc2005/" target="_blank" class="social-icon" data-tooltip="LinkedIn"
+              aria-label="LinkedIn"><i class="bx bxl-linkedin"></i></a>
+            <a href="https://instagram.com/_va.ish.nav_/" target="_blank" class="social-icon" data-tooltip="Instagram"
+              aria-label="Instagram"><i class="bx bxl-instagram"></i></a>
+            <a href="https://facebook.com/vaishnav.c.10" target="_blank" class="social-icon" data-tooltip="Facebook"
+              aria-label="Facebook"><i class="bx bxl-facebook"></i></a>
+          </div>
+        </div>
+
+        <div class="glass-card contact-form-card">
+          <form id="contact-form">
+            <div class="form-group">
+              <label class="form-label" for="form-name">Your Full Name</label>
+              <input type="text" id="form-name" class="form-input" placeholder="e.g. Alex Morgan" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="form-email">Your Email Address</label>
+              <input type="email" id="form-email" class="form-input" placeholder="e.g. alex@example.com" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="form-type">Project Type</label>
+              <select id="form-type" class="form-select">
+                <option value="website">Custom Website Development</option>
+                <option value="3d-web">Interactive 3D / WebGL Experience</option>
+                <option value="portfolio">Personal Portfolio Website</option>
+                <option value="hardware">IoT / Hardware Project Collaboration</option>
+                <option value="other">Other Inquiry</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="form-message">Project Details / Message</label>
+              <textarea id="form-message" class="form-textarea"
+                placeholder="Tell me about your idea, requirements, or timelines..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-glass btn-glass-primary" style="width: 100%;">
+              Send Message <i class="bx bx-paper-plane"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-logo">VAISHNAV C</div>
+    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">Electronics & Communication Engineer ×
+      Freelance Web Developer</p>
+    <div class="footer-copy">
+      &copy; 2026 Vaishnav C
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div id="project-modal" class="modal-overlay">
+    <div class="modal-container">
+      <button class="modal-close">&times;</button>
+      <div class="modal-body-content">
+        <!-- Injected dynamically by main.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/three-scene.js"></script>
+  <script src="js/dot-avatar.js"></script>
+  <script src="js/lanyard.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+
+</html>
